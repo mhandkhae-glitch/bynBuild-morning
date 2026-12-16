@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالم مهند – Cartoon Live 3D</title>
+<style>
+:root{--bg:#090817;--panel:#17132b;--purple:#8b5cf6;--cyan:#38d9ff;--pink:#ff6bc7;--muted:#b8b2d5}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 15% 5%,#30205a 0,transparent 34%),radial-gradient(circle at 90% 70%,#102d4c 0,transparent 30%),var(--bg);min-height:100vh}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;background:#090817aa;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.logo{font-size:22px;font-weight:bold}.logo span{color:var(--cyan)}.status{color:#9fffd4;font-size:13px}
+main{max-width:1100px;margin:auto;padding:28px 5% 60px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+.panel{background:linear-gradient(145deg,#21183b,#111126);border:1px solid #ffffff20;border-radius:24px;padding:22px;box-shadow:0 18px 55px #0008}
+h1{font-size:clamp(27px,5vw,48px);margin:0 0 12px}.gradient{background:linear-gradient(90deg,#c4a4ff,var(--cyan));-webkit-background-clip:text;color:transparent}
+p{color:var(--muted);line-height:1.8}.live-preview{min-height:230px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 35%,#6940a9,#211743 48%,#0b1831);overflow:hidden;position:relative}
+.live-preview:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#a87bff44;filter:blur(12px);top:18px;left:calc(50% - 105px)}
+.live-top,.live-bottom{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{background:#ff355f;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:bold}.viewers{background:#0007;padding:7px 12px;border-radius:30px;font-size:12px}
+.orb{position:relative;margin:15px auto;width:112px;height:112px;border-radius:35px;display:grid;place-items:center;font-size:54px;background:linear-gradient(145deg,#d9c2ff,#7544ca 55%,#2a9ab5);box-shadow:0 12px 35px #0008,inset 4px 4px 12px #fff8;transform:rotate(-5deg)}
+.btn{border:0;border-radius:14px;padding:12px 17px;color:white;font-weight:bold;background:linear-gradient(100deg,var(--purple),#4b8bff);cursor:pointer}
+.btn.secondary{background:#ffffff16;border:1px solid #ffffff24}.btn:active{transform:scale(.98)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px}.section-title h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.character{background:linear-gradient(145deg,#211a3b,#121226);border:1px solid #ffffff20;border-radius:20px;padding:16px;text-align:center}
+.avatar{height:95px;width:95px;margin:0 auto 10px;border-radius:28px;display:grid;place-items:center;font-size:43px;background:linear-gradient(145deg,#a78bfa,#36c8df);box-shadow:inset 3px 3px 10px #fff8,0 10px 25px #0008}
+.character:nth-child(2n) .avatar{background:linear-gradient(145deg,#ff9bd8,#7b65e8)}
+.character h3{margin:8px 0 3px}.character small{color:#aaa3c7}.mic{margin-top:12px;width:100%}
+.room{display:grid;grid-template-columns:1fr 1fr;gap:14px}.room-card{background:#ffffff0b;border:1px solid #ffffff20;border-radius:18px;padding:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:12px;color:#9f98bb;margin-top:22px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.room{grid-template-columns:1fr}header{padding:16px 5%}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">🌊 عالم <span>مهند</span></div><div class="status">● الغرفة جاهزة للعرض</div></header>
+<main>
+<section class="hero">
+  <div>
+    <h1>أهلاً بك في <span class="gradient">عالم مهند</span></h1>
+    <p>مساحة كرتونية ثلاثية الأبعاد للمحادثة الصوتية واللايف مع الشخصيات. اختار شخصية وابدأ غرفة جماعية.</p>
+    <div class="actions"><button class="btn" onclick="document.getElementById('characters').scrollIntoView({behavior:'smooth'})">اختيار الشخصيات</button><button class="btn secondary" onclick="document.getElementById('live').scrollIntoView({behavior:'smooth'})">دخول اللايف</button></div>
+  </div>
+  <div class="panel live-preview" id="live">
+    <div class="live-top"><span class="pill">● LIVE</span><span class="viewers">👁 24 مشاهد</span></div>
+    <div class="orb">🎤</div>
+    <div class="live-bottom"><span>غرفة مهند الصوتية</span><button class="btn" onclick="alert('هذا نموذج واجهة فقط؛ لم يتم الاتصال بغرفة حقيقية بعد.')">انضم للغرفة</button></div>
+  </div>
+</section>
+<div class="section-title" id="characters"><h2>👑 بنات تريتون</h2><span class="status">6 شخصيات</span></div>
+<section class="grid">
+  <article class="character"><div class="avatar">🫧</div><h3>أكواتا</h3><small>Aquata</small><button class="btn mic" onclick="selectCharacter('أكواتا')">اختيار الشخصية</button></article>
+  <article class="character"><div class="avatar">🐚</div><h3>أندرينا</h3><small>Andrina</small><button class="btn mic" onclick="selectCharacter('أندرينا')">اختيار الشخصية</button></article>
+  <article class="character"><div class="avatar">🪸</div><h3>أريستا</h3><small>Arista</small><button class="btn mic" onclick="selectCharacter('أريستا')">اختيار الشخصية</button></article>
+  <article class="character"><div class="avatar">✨</div><h3>أتينا</h3><small>Atina</small><button class="btn mic" onclick="selectCharacter('أتينا')">اختيار الشخصية</button></article>
+  <article class="character"><div class="avatar">🧜‍♀️</div><h3>أديلا</h3><small>Adella</small><button class="btn mic" onclick="selectCharacter('أديلا')">اختيار الشخصية</button></article>
+  <article class="character"><div class="avatar">🌺</div><h3>ألانا</h3><small>Allana</small><button class="btn mic" onclick="selectCharacter('ألانا')">اختيار الشخصية</button></article>
+</section>
+<div class="section-title"><h2>🎮 ركن PUBG Mobile</h2></div>
+<section class="room">
+ <div class="room-card"><h3>غرفة اللعب الصوتية</h3><p>افتح اللعبة على جهازك، واستخدم هذه الواجهة كغرفة جانبية للمحادثة مع أصدقائك والشخصيات.</p><button class="btn" onclick="alert('هذا زر تجريبي. الربط الفعلي مع PUBG Mobile غير متاح في هذا النموذج.')">فتح ركن ببجي</button></div>
+ <div class="room-card"><h3>🎙️ أدوات الغرفة</h3><p id="selected">لم يتم اختيار شخصية بعد.</p><div class="actions"><button class="btn" onclick="toggleMic(this)">🎤 تشغيل المايك</button><button class="btn secondary" onclick="alert('ميزة التعليقات تجريبية في هذا التصميم.')">💬 التعليقات</button><button class="btn secondary" onclick="alert('❤️ تم إرسال قلب تجريبي!')">❤️ إرسال قلب</button></div></div>
+</section>
+<p class="note">ملاحظة: هذه نسخة تصميم أولية تعمل محلياً. الصور والأصوات واللايف الحقيقي والربط المباشر مع PUBG تحتاج تطويراً وخدمات إضافية؛ لا يوجد اتصال فعلي باللعبة في هذا الملف.</p>
+</main>
+<script>
+function selectCharacter(name){document.getElementById('selected').textContent='الشخصية المختارة: '+name+' — المايك جاهز للتجربة.';alert('تم اختيار '+name);}
+function toggleMic(btn){btn.textContent=btn.textContent.includes('تشغيل')?'🔇 إيقاف المايك':'🎤 تشغيل المايك';}
+</script>
+</body></html>
